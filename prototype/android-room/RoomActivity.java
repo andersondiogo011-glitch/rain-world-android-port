@@ -43,7 +43,7 @@ public final class RoomActivity extends Activity {
             label.setTextSize(19);
             page.addView(label);
             CheckBox collision = new CheckBox(this);
-            collision.setText("Sobrepor terreno");
+            collision.setText("Show terrain overlay");
             collision.setChecked(overlay);
             page.addView(collision);
             collision.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
@@ -66,9 +66,9 @@ public final class RoomActivity extends Activity {
             movement.setMotionEventSplittingEnabled(true);
             addControl("◀", -1);
             addControl("▶", 1);
-            addControl("Pular", 0);
+            addControl("Jump", 0);
             enter = new Button(this);
-            enter.setText("Entrar");
+            enter.setText("Enter");
             movement.addView(enter,new LinearLayout.LayoutParams(0,-2,1));
             enter.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { JSONObject door = nearestDoor(); if (door != null) changeRoom(door.optString("target"),door); }
@@ -77,7 +77,7 @@ public final class RoomActivity extends Activity {
             page.addView(nav);
             for (final int direction : new int[]{-1, 1}) {
                 Button button = new Button(this);
-                button.setText(direction < 0 ? "Anterior" : "Próxima");
+                button.setText(direction < 0 ? "Previous" : "Next");
                 nav.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
                 button.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
                     following = false;
@@ -87,7 +87,7 @@ public final class RoomActivity extends Activity {
                 }});
             }
             Button restart = new Button(this);
-            restart.setText("Reiniciar queda");
+            restart.setText("Restart fall");
             nav.addView(restart, new LinearLayout.LayoutParams(0,-2,1));
             restart.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
@@ -98,7 +98,7 @@ public final class RoomActivity extends Activity {
             updateCamera();
         } catch (IOException | JSONException e) {
             TextView error = new TextView(this);
-            error.setText("Falha ao ler WORA_START: " + e.getMessage());
+            error.setText("Could not read WORA_START: " + e.getMessage());
             setContentView(error);
         }
     }
@@ -169,7 +169,7 @@ public final class RoomActivity extends Activity {
                     JSONObject back=null;
                     for (int i=0;i<doors.length();i++)
                         if (previous.equals(doors.getJSONObject(i).getString("target"))) back=doors.getJSONObject(i);
-                    if (back==null) throw new JSONException("Conexão sem retorno");
+                    if (back==null) throw new JSONException("Missing return connection");
                     motion.arrive(back.getInt("x"),back.getInt("y"));
                 }
             }
@@ -181,14 +181,14 @@ public final class RoomActivity extends Activity {
             frame.lastFrame = 0;
             updateCamera();
         } catch (JSONException error) {
-            label.setText("Falha ao carregar " + name);
+            label.setText("Could not load " + name);
         }
     }
 
     private void addControl(String title, final int action) {
         Button button = new Button(this);
         button.setText(title);
-        button.setContentDescription(action == -1 ? "Esquerda" : action == 1 ? "Direita" : "Pular");
+        button.setContentDescription(action == -1 ? "Left" : action == 1 ? "Right" : "Jump");
         movement.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
         button.setOnTouchListener(new View.OnTouchListener() {
             public boolean onTouch(View v, MotionEvent event) {
@@ -214,12 +214,12 @@ public final class RoomActivity extends Activity {
 
     private void updateCamera() {
         movement.setVisibility(following ? View.VISIBLE : View.GONE);
-        label.setText(roomName.toUpperCase(java.util.Locale.ROOT) + "  ·  câmera " + (selected + 1) + "/" + cameras.length());
+        label.setText(roomName.toUpperCase(java.util.Locale.ROOT) + "  ·  camera " + (selected + 1) + "/" + cameras.length());
         try (InputStream image = getAssets().open(roomName+"-camera" + (selected + 1) + ".png")) {
             frame.background = BitmapFactory.decodeStream(image);
         } catch (IOException e) {
             frame.background = null;
-            label.setText("Imagem indisponível · câmera " + (selected + 1));
+            label.setText("Image unavailable · camera " + (selected + 1));
         }
         frame.invalidate();
     }

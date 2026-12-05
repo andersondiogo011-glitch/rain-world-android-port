@@ -1,5 +1,5 @@
-# Esta pasta também guarda instalações completas e insumos privados.
-# Autorize explicitamente arquivos novos antes de versioná-los.
+# Private game installations and build inputs share this workspace.
+# Track only explicitly reviewed project files.
 *
 !/.gitignore
 !/README.md
@@ -14,22 +14,22 @@
 !/unity/Assets/
 !/unity/Assets/Editor/
 !/unity/Assets/Editor/RainWorldControlsManifest.cs
-!/independente/
-!/independente/ProjectSettings/
-!/independente/ProjectSettings/ProjectVersion.txt
-!/independente/Assets/
-!/independente/Assets/Editor/
-!/independente/Assets/Editor/AndroidShaders.cs
-!/independente/Assets/Editor/WatcherRoomProbe.cs
-!/independente/android-room/
-!/independente/android-room/AndroidManifest.xml
-!/independente/android-room/RoomActivity.java
-!/independente/android-room/RoomMotion.java
-!/independente/android-room/BakeRoom.java
-!/independente/android-room/build.sh
-!/independente/android-room/prepare_link.py
-!/independente/tools/
-!/independente/tools/import_room.py
-!/independente/tools/import_shaders.py
-!/independente/tools/import_input.py
-!/independente/tools/compare_steam.py
+!/prototype/
+!/prototype/ProjectSettings/
+!/prototype/ProjectSettings/ProjectVersion.txt
+!/prototype/Assets/
+!/prototype/Assets/Editor/
+!/prototype/Assets/Editor/AndroidShaders.cs
+!/prototype/Assets/Editor/WatcherRoomProbe.cs
+!/prototype/android-room/
+!/prototype/android-room/AndroidManifest.xml
+!/prototype/android-room/RoomActivity.java
+!/prototype/android-room/RoomMotion.java
+!/prototype/android-room/BakeRoom.java
+!/prototype/android-room/build.sh
+!/prototype/android-room/prepare_link.py
+!/prototype/tools/
+!/prototype/tools/import_room.py
+!/prototype/tools/import_shaders.py
+!/prototype/tools/import_input.py
+!/prototype/tools/compare_steam.py
