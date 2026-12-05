@@ -1,0 +1,35 @@
+# Esta pasta também guarda instalações completas e insumos privados.
+# Autorize explicitamente arquivos novos antes de versioná-los.
+*
+!/.gitignore
+!/README.md
+!/android/
+!/android/controls/
+!/android/controls/smali/
+!/android/controls/smali/org/
+!/android/controls/smali/org/rainworld/
+!/android/controls/smali/org/rainworld/port/
+!/android/controls/smali/org/rainworld/port/RainWorldActivity.smali
+!/unity/
+!/unity/Assets/
+!/unity/Assets/Editor/
+!/unity/Assets/Editor/RainWorldControlsManifest.cs
+!/independente/
+!/independente/ProjectSettings/
+!/independente/ProjectSettings/ProjectVersion.txt
+!/independente/Assets/
+!/independente/Assets/Editor/
+!/independente/Assets/Editor/AndroidShaders.cs
+!/independente/Assets/Editor/WatcherRoomProbe.cs
+!/independente/android-room/
+!/independente/android-room/AndroidManifest.xml
+!/independente/android-room/RoomActivity.java
+!/independente/android-room/RoomMotion.java
+!/independente/android-room/BakeRoom.java
+!/independente/android-room/build.sh
+!/independente/android-room/prepare_link.py
+!/independente/tools/
+!/independente/tools/import_room.py
+!/independente/tools/import_shaders.py
+!/independente/tools/import_input.py
+!/independente/tools/compare_steam.py
