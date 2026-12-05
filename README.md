@@ -2,6 +2,12 @@
 
 Protótipo Android independente que lê salas de uma cópia local de Rain World com dados de The Watcher. A versão 0.6 usa uma Activity Java, desenho em Canvas e um personagem de teste com física própria. Os experimentos de reconstrução em Unity ficam separados.
 
+## Project overview
+
+This independent Android prototype explores how to turn Rain World room files into a scene you can navigate on a phone. A Python importer reads the terrain and traces shortcut connections. A Java tool uses the room palette to render each camera view. On Android, a touch-controlled test character moves through those views and collides with the terrain. Building the APK requires a local copy of the game data.
+
+On a physical phone, the test character fell through all five camera views of `WORA_START`, landed, jumped, and crossed into `WORA_DESERT11`. Version 0.6 adds a route to a third room, `WORA_DESERT3X`. That round trip has passed a local simulation and still needs a phone test.
+
 ## Estado no aparelho
 
 - Em `WORA_START`, os testes no celular confirmaram o desenho das cinco câmeras, a sobreposição do terreno, movimento e salto por toque, a queda pelo poço e a câmera acompanhando o personagem até o fundo.
